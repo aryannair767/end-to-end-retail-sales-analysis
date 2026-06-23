@@ -14,8 +14,7 @@ An end-to-end retail analytics pipeline built to demonstrate production-level da
 
 ## Dashboard Preview
 
-![Dashboard Screenshot](<img width="632" height="353" alt="retail_sales_dashboard_screenshot" src="https://github.com/user-attachments/assets/0acb1ec9-00cd-4d1d-aff3-c319763152af" />
-)
+![Dashboard Screenshot](https://github.com/user-attachments/assets/8c626e38-cfe8-47dd-afbf-7b21187aaa38)
 
 ---
 
@@ -30,7 +29,7 @@ CREATE TABLE staging_retail_stores_sales AS
 SELECT * FROM retail_store_sales;
 ```
 
-![Cleaning SQL Screenshot](<img width="446" height="186" alt="ss1" src="https://github.com/user-attachments/assets/9dc544fd-3fc6-48b4-8952-6d55f2b52413" />)
+![Cleaning SQL Screenshot](https://github.com/user-attachments/assets/9dc544fd-3fc6-48b4-8952-6d55f2b52413)
 
 **Cleaning decisions:**
 
@@ -51,7 +50,7 @@ Every UPDATE was followed by a verification query to confirm zero mismatches bef
 
 Four core business questions were investigated using MySQL.
 
-![EDA SQL Screenshot](<img width="631" height="152" alt="ss2" src="https://github.com/user-attachments/assets/3878de18-fc8f-4567-8782-34a28d6607ba" />
+![EDA SQL Screenshot](https://github.com/user-attachments/assets/a0b5aec8-cf38-4141-b6d3-6e19d5bf6032
 )
 
 **Q1 — Who are the top 10 most valuable customers?**
@@ -80,8 +79,6 @@ Transactions grouped simultaneously by Payment Method and Location, producing a 
 | Discount Status | Conditional column: True → Discount, False → No Discount, null → Unknown |
 | Price Per Unit / Total Spent | Formatted as Currency |
 
-**Data model:**
-A dedicated Date table was created using `CALENDARAUTO()` and marked as the official date table to enable time intelligence functions and ensure correct month ordering in the trend chart. A one-to-many relationship was established between `DateTable[Date]` and `Transaction Date`.
 
 All DAX measures are stored in a blank `_Measures` table (underscore prefix keeps it at the top of the field list).
 
