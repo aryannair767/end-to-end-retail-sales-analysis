@@ -30,7 +30,7 @@ CREATE TABLE staging_retail_stores_sales AS
 SELECT * FROM retail_store_sales;
 ```
 
-![Cleaning SQL Screenshot](sql/cleaning_screenshot.png)
+![Cleaning SQL Screenshot](<img width="446" height="186" alt="ss1" src="https://github.com/user-attachments/assets/9dc544fd-3fc6-48b4-8952-6d55f2b52413" />)
 
 **Cleaning decisions:**
 
@@ -51,7 +51,8 @@ Every UPDATE was followed by a verification query to confirm zero mismatches bef
 
 Four core business questions were investigated using MySQL.
 
-![EDA SQL Screenshot](sql/eda_screenshot.png)
+![EDA SQL Screenshot](<img width="631" height="152" alt="ss2" src="https://github.com/user-attachments/assets/3878de18-fc8f-4567-8782-34a28d6607ba" />
+)
 
 **Q1 — Who are the top 10 most valuable customers?**
 Customers ranked by total lifetime revenue using `SUM(Total Spent)`. Transaction count included alongside revenue to distinguish high-frequency low-value customers from high-value whales.
