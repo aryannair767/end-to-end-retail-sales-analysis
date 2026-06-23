@@ -24,10 +24,10 @@ An end-to-end retail analytics pipeline built to demonstrate production-level da
 retail-sales-analysis/
 ├── README.md
 ├── sql/
-│   ├── cleaning.sql
-│   └── eda.sql
+│   ├── data_cleaning.sql
+│   └── SalesEDA.sql
 ├── data/
-│   └── cleaned_retail_sales.csv
+│   └── retail_store_sales.csv
 └── dashboard/
     └── retail_sales_dashboard.pbix
 ```
@@ -64,8 +64,6 @@ Every UPDATE was followed by a verification query to confirm zero mismatches bef
 
 Four core business questions were investigated using MySQL.
 
-![EDA SQL Screenshot](https://github.com/user-attachments/assets/a0b5aec8-cf38-4141-b6d3-6e19d5bf6032
-)
 
 **Q1 — Who are the top 10 most valuable customers?**
 Customers ranked by total lifetime revenue using `SUM(Total Spent)`. Transaction count included alongside revenue to distinguish high-frequency low-value customers from high-value whales.
@@ -78,6 +76,11 @@ Customers ranked by total lifetime revenue using `SUM(Total Spent)`. Transaction
 
 **Q4 — Do payment preferences differ between Online and In-store customers?**
 Transactions grouped simultaneously by Payment Method and Location, producing a 3×2 breakdown of average order value across all six combinations.
+
+![EDA SQL Screenshot](https://github.com/user-attachments/assets/a0b5aec8-cf38-4141-b6d3-6e19d5bf6032
+)
+
+![EDA SQL Screenshot](https://github.com/user-attachments/assets/ea439e5b-e4bf-4453-8ec4-e781e27b72e1)
 
 ---
 
@@ -122,29 +125,15 @@ All DAX measures are stored in a blank `_Measures` table (underscore prefix keep
 
 ---
 
-## Lessons Learned
+## Technical Takeaways
 
-**A staging table is non-negotiable.**
-Running `UPDATE` or `DELETE` directly against raw data is a mistake that cannot be undone. Every destructive operation in this project was performed on a copy.
-
-**Nulls are data.**
-The 33% gap in `Discount Applied` tells a story about the source system — likely a logging failure or optional field. Dropping those rows or assuming False would have misrepresented one third of the dataset. Surfacing them as Unknown kept the analysis honest.
-
-**Verify every UPDATE before moving on.**
-A verification query after each `UPDATE` is more important than the `UPDATE` itself. Confirming zero mismatches before proceeding is the difference between a clean pipeline and a silent error compounding through every downstream step.
-
-**Mathematical recovery is defensible. Guessing is not.**
-Recovering `Price Per Unit = Total Spent / Quantity` from the same row is rigorous. Copying a value from another row based on a partial category match is fabrication. 165 out of 200 Category/Price combinations mapped to more than one item — testing that assumption before rejecting it was the right move.
-
-**Power BI does not inherit MySQL types.**
-Column types do not survive a CSV export. Every type — dates, decimals, integers — needs to be explicitly re-set in Power Query. Assuming they carry through is a common mistake that breaks time intelligence silently.
-
-**Import mode is always right for portfolio work.**
-A `.pbix` file connected to a live database breaks on any reviewer's machine. Self-contained import mode ensures the file opens and works for anyone who clones the repo.
-
-**COALESCE and Conditional Column solve the same problem at different layers.**
-The Unknown label was applied in SQL using `COALESCE` and recreated in Power Query using a Conditional Column. Understanding where in the pipeline to handle a data quality issue — and why — matters as much as fixing it.
-
+* **Preserving raw data integrity:** I learned quickly that running `UPDATE` or `DELETE` statements on raw data is a huge risk. Creating a staging table was a simple but crucial step to ensure I always had the original dataset to fall back on if a query didn't execute as expected.
+* **Contextualizing missing data:** With 33% of the `Discount Applied` column missing, dropping the rows or assuming them as `False` would have skewed the analysis. Surfacing them as an `Unknown` category allowed me to keep the dataset intact while highlighting a potential logging gap in the source system.
+* **Validating transformations:** Running verification queries immediately after an `UPDATE` helped catch mismatches early. It reinforced the importance of checking work at each step rather than waiting until the end of the pipeline to find an error.
+* **Calculated recovery vs. assumptions:** I was able to accurately recover missing `Price Per Unit` values using the existing `Total Spent` and `Quantity` data. However, I chose not to guess missing item names based on partial category matches, as the data showed too much overlap. Keeping the data accurate was a higher priority than filling every blank.
+* **Re-establishing data types:** Exporting data via CSV strips away the SQL data types. I had to explicitly redefine dates, decimals, and integers in Power Query to ensure time intelligence functions and DAX measures worked properly.
+* **Optimizing for accessibility:** To make this project easily reviewable, I used Import mode in Power BI. This keeps the `.pbix` file self-contained, ensuring anyone checking out the repository can interact with the dashboard without needing access to my local database.
+* **Handling logic across the stack:** I used SQL's `COALESCE` function and Power Query's Conditional Columns to handle the same `Unknown` labeling task at different stages. It was a great practical exercise in deciding whether to handle data cleaning at the database level or the visualization layer.
 ---
 
 ## Dataset
