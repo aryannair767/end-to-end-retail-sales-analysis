@@ -2,7 +2,6 @@
 
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
 
 ---
@@ -15,23 +14,8 @@ An end-to-end retail analytics pipeline built to demonstrate production-level da
 
 ## Dashboard Preview
 
-![Dashboard Screenshot](dashboard/dashboard_screenshot.png)
-
----
-
-## Repository Structure
-
-```
-retail-sales-analysis/
-├── README.md
-├── sql/
-│   ├── cleaning.sql
-│   └── eda.sql
-├── data/
-│   └── cleaned_retail_sales.csv
-└── dashboard/
-    └── retail_sales_dashboard.pbix
-```
+![Dashboard Screenshot](<img width="632" height="353" alt="retail_sales_dashboard_screenshot" src="https://github.com/user-attachments/assets/0acb1ec9-00cd-4d1d-aff3-c319763152af" />
+)
 
 ---
 
@@ -110,26 +94,6 @@ All DAX measures are stored in a blank `_Measures` table (underscore prefix keep
 | Revenue PY | `CALCULATE([Total Revenue], DATEADD(DateTable[Date], -1, YEAR))` |
 | YoY Growth % | `DIVIDE([Total Revenue] - [Revenue PY], [Revenue PY])` |
 | Discount Rate | % of transactions where Discount Status = Discount |
-
-**Dashboard layout (1280×720, 16:9):**
-- Header bar — title, subtitle, three slicers (Year, Payment Type, Location)
-- KPI row — Total Revenue, Total Transactions, Avg Order Value, Loyal Customers, Discount Rate (with YoY growth indicators)
-- Chart section — Best Selling Categories, Monthly Revenue Trend, Top 10 Customers, Payment Method × Location matrix
-
-**Colour palette:**
-
-| Role | Hex |
-|---|---|
-| Page background | `#0F1117` |
-| Visual / card panels | `#1A1D27` |
-| Elevated surface | `#252836` |
-| Borders / grid lines | `#2E3347` |
-| Primary accent (blue) | `#4F8EF7` |
-| Positive / growth | `#34D399` |
-| Primary text | `#F8FAFC` |
-| Secondary text | `#94A3B8` |
-
-Font: Segoe UI throughout — 18px semibold for titles, 22px semibold for KPI values, 10px regular for axis labels.
 
 ---
 
