@@ -17,10 +17,24 @@ An end-to-end retail analytics pipeline built to demonstrate production-level da
 ![Dashboard Screenshot](https://github.com/user-attachments/assets/8c626e38-cfe8-47dd-afbf-7b21187aaa38)
 
 ---
-
+ 
+## Repository Structure
+ 
+```
+retail-sales-analysis/
+├── README.md
+├── sql/
+│   ├── cleaning.sql
+│   └── eda.sql
+├── data/
+│   └── cleaned_retail_sales.csv
+└── dashboard/
+    └── retail_sales_dashboard.pbix
+```
+ 
 ## The Pipeline
 
-### Phase 1 — Data Cleaning (`cleaning.sql`)
+### Phase 1 — Data Cleaning (`data_cleaning.sql`)
 
 All cleaning was performed against a **staging table** created as an exact copy of the raw data. No UPDATE or DELETE statement was run against the original table.
 
@@ -46,7 +60,7 @@ Every UPDATE was followed by a verification query to confirm zero mismatches bef
 
 ---
 
-### Phase 2 — Exploratory Data Analysis (`eda.sql`)
+### Phase 2 — Exploratory Data Analysis (`SalesEDA.sql`)
 
 Four core business questions were investigated using MySQL.
 
