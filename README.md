@@ -37,9 +37,20 @@ retail-sales-analysis/
 
 All cleaning was performed against a **staging table** created as an exact copy of the raw data. No UPDATE or DELETE statement was run against the original table.
 
+
 ```sql
+Creating a staging table so the raw table stays untouched.
 CREATE TABLE staging_retail_stores_sales AS
-SELECT * FROM retail_store_sales;
+SELECT *
+FROM retail_store_sales;
+
+ Recovering the Price Per Unit colunm by using Total Spent / Quantity.
+UPDATE staging_retail_stores_sales
+SET `Price Per Unit' = ( Total Spent / Quantity)
+WHERE Price Per Unit IS NULL
+
+AND Quantity IS NOT NULL
+AND Total Spent IS NOT NULL;
 ```
 
 ![Cleaning SQL Screenshot](https://github.com/user-attachments/assets/9dc544fd-3fc6-48b4-8952-6d55f2b52413)
@@ -75,6 +86,7 @@ Customers ranked by total lifetime revenue using `SUM(Total Spent)`. Transaction
 
 **Q4 — Do payment preferences differ between Online and In-store customers?**
 Transactions grouped simultaneously by Payment Method and Location, producing a 3×2 breakdown of average order value across all six combinations.
+
 
 ![EDA SQL Screenshot](https://github.com/user-attachments/assets/a0b5aec8-cf38-4141-b6d3-6e19d5bf6032
 )
