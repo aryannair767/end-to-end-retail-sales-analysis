@@ -39,21 +39,18 @@ All cleaning was performed against a **staging table** created as an exact copy 
 
 
 ```sql
-Creating a staging table so the raw table stays untouched.
+-- Creating a staging table so the raw table stays untouched.
 CREATE TABLE staging_retail_stores_sales AS
 SELECT *
 FROM retail_store_sales;
 
- Recovering the Price Per Unit colunm by using Total Spent / Quantity.
+-- Recovering the Price Per Unit colunm by using Total Spent / Quantity.
 UPDATE staging_retail_stores_sales
-SET `Price Per Unit' = ( Total Spent / Quantity)
-WHERE Price Per Unit IS NULL
-
-AND Quantity IS NOT NULL
-AND Total Spent IS NOT NULL;
+SET `Price Per Unit` = (`Total Spent` / Quantity)
+WHERE `Price Per Unit` IS NULL
+  AND Quantity IS NOT NULL
+  AND `Total Spent` IS NOT NULL;
 ```
-
-![Cleaning SQL Screenshot](https://github.com/user-attachments/assets/9dc544fd-3fc6-48b4-8952-6d55f2b52413)
 
 **Cleaning decisions:**
 
@@ -87,11 +84,29 @@ Customers ranked by total lifetime revenue using `SUM(Total Spent)`. Transaction
 **Q4 — Do payment preferences differ between Online and In-store customers?**
 Transactions grouped simultaneously by Payment Method and Location, producing a 3×2 breakdown of average order value across all six combinations.
 
+``` sql
+-- 2. Discount analysis, does a discount actually raise average order value?
+-- About 4,000 rows have no Discount Applied value at all. This was already missing in the raw dataset.
+-- Could just drop those rows, but that throws out a third of the data, so keeping them as their
+-- own "Unknown" group instead keeps the comparison honest about what we actually know.
+SELECT COALESCE(`Discount Applied`, 'Unknown') AS Discount_Status,
+       COUNT(*)                                AS Transaction_Count,
+       ROUND(AVG(`Total Spent`), 2)            AS Avg_Order_Value
+FROM staging_retail_stores_sales
+GROUP BY COALESCE(`Discount Applied`, 'Unknown');
+```
 
-![EDA SQL Screenshot](https://github.com/user-attachments/assets/a0b5aec8-cf38-4141-b6d3-6e19d5bf6032
-)
 
-![EDA SQL Screenshot](https://github.com/user-attachments/assets/ea439e5b-e4bf-4453-8ec4-e781e27b72e1)
+``` sql
+-- 3. Season trends, best-selling month across all years
+SELECT DATE_FORMAT(`Transaction Date`, '%Y-%m') AS `Year_Month`,
+       ROUND(SUM(`Total Spent`), 2) AS Total_Revenue
+FROM staging_retail_stores_sales
+GROUP BY `Year_Month`
+ORDER BY Total_Revenue DESC;
+```
+
+
 
 ---
 
